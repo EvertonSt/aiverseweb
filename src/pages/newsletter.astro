@@ -1,0 +1,27 @@
+---
+import Base from '@/layouts/Base.astro';
+import NewsletterCTA from '@/components/sections/NewsletterCTA.astro';
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<Base
+  title="The Signal — one AI email per week | AIVerseWeb"
+  description="New models worth your RAM, tool updates and honest price math. One email per week, no spam, GDPR/LGPD compliant."
+  path="/newsletter"
+>
+  <section class="relative overflow-hidden py-20 text-white" style="background: oklch(0.14 0.02 258);">
+    <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 50% 0%, var(--hero-a), transparent 55%);" aria-hidden="true"></div>
+    <div class="shell max-w-2xl text-center">
+      <p class="eyebrow mx-auto" style="background: rgb(255 255 255 / 0.12); color: var(--accent);">
+        <Icon name="mail" class="h-3.5 w-3.5" /> Newsletter
+      </p>
+      <h1 class="mt-4 font-display text-display font-bold">The Signal</h1>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-white/75">
+        One email per week: new models worth your RAM, tool updates and price math. No spam, unsubscribe anytime.
+      </p>
+    </div>
+  </section>
+  <div class="py-14">
+    <NewsletterCTA locale="en" />
+  </div>
+</Base>

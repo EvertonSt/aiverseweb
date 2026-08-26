@@ -1,0 +1,15 @@
+---
+import Base from '@/layouts/Base.astro';
+import GuidesIndexPage from '@/components/pages/GuidesIndexPage.astro';
+import { getCollection } from 'astro:content';
+
+const entries = await getCollection('guides', (e) => e.data.locale === 'en');
+---
+
+<Base
+  title="Guides — the Local AI academy | AIVerseWeb"
+  description="Hands-on guides: first local model in 10 minutes, GPU buying without regret, private RAG, ComfyUI image generation and home servers."
+  path="/guides"
+>
+  <GuidesIndexPage locale="en" entries={entries} />
+</Base>

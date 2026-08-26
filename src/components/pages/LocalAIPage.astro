@@ -1,0 +1,262 @@
+---
+import RoiCalculator from '../islands/RoiCalculator.tsx';
+import NewsletterCTA from '../sections/NewsletterCTA.astro';
+import AdSlot from '../AdSlot.astro';
+import Disclosure from '../Disclosure.astro';
+import Icon from '../ui/Icon.astro';
+import JsonLd from '../JsonLd.astro';
+import { TOOLS, TIERS, ls } from '@/lib/data';
+import { amazonSearch } from '@/lib/affiliate';
+import { t, calcRoi, type Locale } from '@/i18n/ui';
+import { faqJsonLd } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+
+const en = locale === 'en';
+
+const manifesto = en
+  ? [
+      {
+        icon: 'lock' as const,
+        title: 'Privacy is the product',
+        body: 'Your prompts, your documents, your family\'s voice notes — processed by silicon in your house, not by a company you\'ll never meet. Local AI makes "we take privacy seriously" literal.',
+      },
+      {
+        icon: 'wallet' as const,
+        title: 'Ownership beats renting',
+        body: 'Subscriptions are forever-rentals with annual price hikes. A one-time hardware purchase runs the best open models for years, offline, at electricity cost.',
+      },
+      {
+        icon: 'gauge' as const,
+        title: 'The math is on your side',
+        body: 'Three typical subscriptions cost $600+/year. A capable used rig costs less than one year of renting — and keeps every upgrade Open-weights ship.',
+      },
+    ]
+  : [
+      {
+        icon: 'lock' as const,
+        title: 'Privacidade é o produto',
+        body: 'Seus prompts, documentos e áudios da família — processados por silício na sua casa, não por uma empresa que você nunca viu. IA local torna "levamos privacidade a sério" literal.',
+      },
+      {
+        icon: 'wallet' as const,
+        title: 'Ser dono vale mais que alugar',
+        body: 'Assinaturas são aluguéis eternos com reajustes anuais. Uma compra única de hardware roda os melhores modelos abertos por anos, offline, ao custo da energia.',
+      },
+      {
+        icon: 'gauge' as const,
+        title: 'A matemática joga a seu favor',
+        body: 'Três assinaturas típicas custam $600+/ano. Um rig usado capaz custa menos que um ano de aluguel — e recebe todo upgrade que os pesos abertos entregarem.',
+      },
+    ];
+
+const hwPicks = [
+  { label: 'Used 3060 12GB', cost: 280, query: 'RTX 3060 12GB', maxGB: 12 },
+  { label: 'Used 3090 24GB', cost: 800, query: 'RTX 3090 24GB', maxGB: 24 },
+  { label: '16GB mid-range', cost: 480, query: 'RTX 5060 Ti 16GB', maxGB: 16 },
+  { label: 'Mac Studio class', cost: 2000, query: 'Mac Studio M4', maxGB: 64 },
+];
+
+const tiersMax: Record<string, number> = { cpu: 8, 'budget-12': 12, 'sweet-24': 24, 'mac-unified': 48, 'pro-multi': 96 };
+
+const faqs = en
+  ? [
+      { q: 'Do I really need a GPU to start?', a: 'No. Ollama runs 3–4B models on any modern CPU, and Apple silicon Macs are excellent without any discrete GPU. A 12GB card is where it gets fast and serious.' },
+      { q: 'Is local AI as good as ChatGPT?', a: 'For chat, writing, coding help and private RAG: 8–32B open models are genuinely competitive for daily tasks. For frontier edge cases, the biggest cloud models still win — the ROI question is whether those edge cases justify $600+/year.' },
+      { q: 'What does "Q4" or "quantization" mean?', a: 'Compressing the model\'s weights from 16-bit to ~4-bit numbers so it fits in a fraction of the VRAM, losing very little quality. Q4_K_M is the community default. See the glossary.' },
+      { q: 'Can I run this on a laptop?', a: 'Yes: 3–8B models run fine on recent laptops (CPU or integrated GPU). Dedicated 8GB+ laptop GPUs unlock the comfortable tier. MacBooks with 16GB+ unified memory are the best laptops for this.' },
+      { q: 'What about electricity costs?', a: 'A desktop rig under mixed use adds roughly $1–3/month in most regions. The ROI calculator includes an optional conservative estimate.' },
+    ]
+  : [
+      { q: 'Preciso de GPU para começar?', a: 'Não. O Ollama roda modelos de 3–4B em qualquer CPU moderna, e Macs com Apple silicon são excelentes sem GPU dedicada. Uma placa de 12GB é onde fica rápido e sério.' },
+      { q: 'IA local é tão boa quanto o ChatGPT?', a: 'Para chat, escrita, ajuda com código e RAG privado: modelos abertos de 8–32B são genuinamente competitivos no dia a dia. Nos casos de fronteira, os maiores modelos de nuvem ainda vencem — a questão do ROI é se esses casos extremos justificam $600+/ano.' },
+      { q: 'O que significa "Q4" ou "quantização"?', a: 'Comprimir os pesos do modelo de 16-bit para ~4-bit para caber numa fração da VRAM, perdendo pouquíssima qualidade. Q4_K_M é o padrão da comunidade. Veja o glossário.' },
+      { q: 'Dá para rodar num notebook?', a: 'Sim: modelos de 3–8B rodam bem em notebooks recentes (CPU ou GPU integrada). GPUs dedicadas de 8GB+ destravam a faixa confortável. MacBooks com 16GB+ de memória unificada são os melhores notebooks para isso.' },
+      { q: 'E o custo de energia?', a: 'Um rig desktop em uso misto adiciona cerca de $1–3/mês na maioria das regiões. A calculadora de ROI inclui uma estimativa conservadora opcional.' },
+    ];
+
+const tierFaqsJson = faqJsonLd(faqs);
+---
+
+<section class="relative overflow-hidden py-16 text-white lg:py-20" style="background: oklch(0.14 0.02 258);">
+  <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 80% 0%, var(--hero-a), transparent 50%);" aria-hidden="true" />
+  <div class="shell max-w-3xl text-center">
+    <p class="eyebrow mx-auto" style="background: rgb(255 255 255 / 0.12); color: var(--accent);">Local AI · {d.nav.localAI}</p>
+    <h1 class="mt-4 font-display text-display font-bold">
+      {en ? 'Run it. Own it. Never rent it again.' : 'Rode. Seja dono. Nunca mais alugue.'}
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-white/75">
+      {en
+        ? 'The complete map of local AI: why ownership wins, what hardware actually matters, which stack to install — and the exact month your setup pays for itself.'
+        : 'O mapa completo da IA local: por que ser dono vale mais, qual hardware realmente importa, qual stack instalar — e o mês exato em que seu setup se paga.'}
+    </p>
+  </div>
+</section>
+
+<section class="py-16 lg:py-20">
+  <div class="shell grid gap-5 md:grid-cols-3">
+    {
+      manifesto.map((m, i) => (
+        <div class="rounded-3xl bg-surface p-7 shadow-card ring-1 ring-line" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-accent-ink">
+            <Icon name={m.icon} class="h-6 w-6" />
+          </span>
+          <h2 class="mt-5 font-display text-xl font-bold text-ink">{m.title}</h2>
+          <p class="mt-2 leading-relaxed text-muted">{m.body}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<AdSlot locale={locale} slotId="local-ai-mid" />
+
+<section id="roi" class="scroll-mt-24 border-y border-line bg-sunken/50 py-16 lg:py-24">
+  <div class="shell">
+    <div class="mb-10 max-w-2xl" data-reveal>
+      <p class="eyebrow">{d.roiTeaser.eyebrow}</p>
+      <h2 class="mt-4 font-display text-headline font-bold text-ink">{d.roiTeaser.title}</h2>
+      <p class="mt-3 text-lg text-muted">{d.roiTeaser.sub}</p>
+    </div>
+    <RoiCalculator
+      client:visible
+      locale={locale}
+      labels={calcRoi[locale]}
+      hwPicks={hwPicks.map((p) => ({ ...p, href: amazonSearch(p.query) }))}
+      ctaHref={en ? '/guides/start-local-ai-10-minutes' : '/pt/guides'}
+    />
+    <Disclosure text={d.footer.disclosure} class="mt-6" />
+  </div>
+</section>
+
+<section id="tiers" class="scroll-mt-24 py-16 lg:py-24">
+  <div class="shell">
+    <div class="mb-10 max-w-2xl" data-reveal>
+      <p class="eyebrow">{en ? 'Hardware tiers' : 'Faixas de hardware'}</p>
+      <h2 class="mt-4 font-display text-headline font-bold text-ink">
+        {en ? 'Five honest tiers, zero hype' : 'Cinco faixas honestas, zero hype'}
+      </h2>
+      <p class="mt-3 text-muted">
+        {en
+          ? 'From the machine you already own to a household AI server. Prices reflect typical street prices — verify current listings.'
+          : 'Da máquina que você já tem a um servidor de IA doméstico. Preços refletem valores típicos de mercado — confira os anúncios atuais.'}
+      </p>
+    </div>
+
+    <div class="grid gap-5 lg:grid-cols-2">
+      {
+        TIERS.map((tier, i) => (
+          <article
+            class:list={['flex flex-col rounded-3xl p-7 shadow-card ring-1', tier.featured ? 'bg-surface ring-2 ring-accent' : 'bg-surface ring-line']}
+            data-reveal
+            style={`--reveal-delay:${i * 60}ms`}
+          >
+            <header class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-display text-title font-bold text-ink">{ls(tier.name, locale)}</h3>
+                <p class="mt-1 font-mono text-sm text-accent-strong">{tier.costUSD}</p>
+              </div>
+              <span class="rounded-full bg-sunken px-3 py-1 font-mono text-xs font-bold text-muted">{tier.vram}</span>
+            </header>
+
+            <p class="mt-4 text-sm leading-relaxed text-muted">{ls(tier.runs, locale)}</p>
+
+            <div class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+              <div class="rounded-2xl bg-accent-soft/60 p-4">
+                <p class="font-mono text-xs font-bold uppercase tracking-wide text-accent-ink">+</p>
+                <p class="mt-1 whitespace-pre-line leading-relaxed text-ink">{ls(tier.pros, locale)}</p>
+              </div>
+              <div class="rounded-2xl bg-sunken p-4">
+                <p class="font-mono text-xs font-bold uppercase tracking-wide text-muted">−</p>
+                <p class="mt-1 whitespace-pre-line leading-relaxed text-muted">{ls(tier.cons, locale)}</p>
+              </div>
+            </div>
+
+            {
+              tier.gpuQuery && (
+                <a
+                  href={amazonSearch(tier.gpuQuery)}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                  class="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink font-semibold text-bg transition-all hover:-translate-y-0.5"
+                >
+                  <Icon name="search" class="h-4 w-4" />
+                  {tier.gpuQuery}
+                  <Icon name="arrow-up-right" class="h-3.5 w-3.5 opacity-70" />
+                </a>
+              )
+            }
+          </article>
+        ))
+      }
+    </div>
+    <Disclosure text={d.footer.disclosure} class="mt-6" />
+  </div>
+</section>
+
+<section id="tools" class="scroll-mt-24 border-y border-line bg-sunken/50 py-16 lg:py-24">
+  <div class="shell">
+    <div class="mb-10 max-w-2xl" data-reveal>
+      <p class="eyebrow">{en ? 'Software stack' : 'Stack de software'}</p>
+      <h2 class="mt-4 font-display text-headline font-bold text-ink">
+        {en ? 'The tools that run the local universe' : 'As ferramentas que rodam o universo local'}
+      </h2>
+      <p class="mt-3 text-muted">
+        {en
+          ? 'All free or open-source. Start with one runtime + one UI; add the rest when you feel the itch.'
+          : 'Todas gratuitas ou open-source. Comece com um runtime + uma UI; adicione as outras quando sentir vontade.'}
+      </p>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        TOOLS.map((tool, i) => (
+          <a
+            href={tool.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group rounded-2xl bg-surface p-5 shadow-card ring-1 ring-line transition-all hover:-translate-y-0.5 hover:shadow-pop"
+            data-reveal
+            style={`--reveal-delay:${(i % 6) * 50}ms`}
+          >
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-ink">{tool.name}</h3>
+              <span class="rounded-full bg-sunken px-2 py-0.5 text-[0.65rem] font-bold uppercase text-muted">{tool.price}</span>
+            </div>
+            <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{ls(tool.desc, locale)}</p>
+            <p class="mt-3 font-mono text-[0.7rem] text-muted">{tool.platforms.join(' · ')}</p>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="py-16 lg:py-24">
+  <div class="shell max-w-3xl">
+    <div class="mb-8" data-reveal>
+      <h2 class="font-display text-headline font-bold text-ink">{en ? 'Straight answers' : 'Respostas diretas'}</h2>
+    </div>
+    <ul class="space-y-3" data-reveal>
+      {
+        faqs.map((f) => (
+          <li>
+            <details class="group rounded-2xl bg-surface shadow-card ring-1 ring-line">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-4 font-semibold text-ink select-none">
+                {f.q}
+                <Icon name="chevron-down" class="h-4.5 w-4.5 shrink-0 text-accent transition-transform group-open:rotate-180" />
+              </summary>
+              <p class="px-6 pb-5 leading-relaxed text-muted">{f.a}</p>
+            </details>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<NewsletterCTA locale={locale} />
+<JsonLd schema={tierFaqsJson} />

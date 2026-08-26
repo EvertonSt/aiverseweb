@@ -1,0 +1,16 @@
+---
+import Base from '@/layouts/Base.astro';
+import HomePage from '@/components/pages/HomePage.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import { websiteJsonLd } from '@/lib/seo';
+---
+
+<Base
+  title="AIVerseWeb — Seja dono da sua inteligência. O destino da IA local-first."
+  description="Rode IA classe ChatGPT no seu próprio hardware. Diretório curado de modelos abertos, contas honestas de assinatura vs local, calculadora de VRAM e guias práticos."
+  path="/"
+  locale="pt"
+>
+  <JsonLd schema={websiteJsonLd()} />
+  <HomePage locale="pt" />
+</Base>

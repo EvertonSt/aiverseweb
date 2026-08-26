@@ -1,0 +1,125 @@
+---
+import Icon from '../ui/Icon.astro';
+import Disclosure from '../Disclosure.astro';
+import FaqList from '../FaqList.astro';
+import NewsletterCTA from '../sections/NewsletterCTA.astro';
+import { t, type Locale } from '@/i18n/ui';
+import { playbookUrl } from '@/lib/affiliate';
+import { PLAYBOOK } from '@/lib/site';
+import { productJsonLd } from '@/lib/seo';
+import JsonLd from '../JsonLd.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const en = locale === 'en';
+
+const modules = en
+  ? [
+      ['01', 'The ownership mindset', 'Why local wins on privacy, cost and control — with the full cost spreadsheet.'],
+      ['02', 'Hardware, decoded', 'Shopping lists per tier, used-market scripts, Mac vs PC decision trees.'],
+      ['03', 'Your first weekend stack', 'Ollama + Open WebUI + the 3 models that cover 90% of needs.'],
+      ['04', 'Private knowledge bases', 'RAG on your documents with citations — the family/office playbook.'],
+      ['05', 'Images & audio locally', 'ComfyUI pipelines, FLUX workflows, transcription and TTS setups.'],
+      ['06', 'Maintenance & upgrades', 'Update rituals, model lifecycle, when to buy what next.'],
+    ]
+  : [
+      ['01', 'A mentalidade de dono', 'Por que o local vence em privacidade, custo e controle — com a planilha completa de custos.'],
+      ['02', 'Hardware decodificado', 'Listas de compras por faixa, roteiros de mercado usado, árvores de decisão Mac vs PC.'],
+      ['03', 'Seu primeiro fim de semana', 'Ollama + Open WebUI + os 3 modelos que cobrem 90% das necessidades.'],
+      ['04', 'Bases de conhecimento privadas', 'RAG nos seus documentos com citações — o playbook família/escritório.'],
+      ['05', 'Imagens & áudio locais', 'Pipelines ComfyUI, fluxos FLUX, transcrição e TTS.'],
+      ['06', 'Manutenção & upgrades', 'Rituais de atualização, ciclo de vida dos modelos, quando comprar o quê.'],
+    ];
+
+const faqs = en
+  ? [
+      { q: 'Is this just the website content repackaged?', a: 'No. The Playbook goes deeper: spreadsheets, decision trees, copy-paste configs and maintenance routines that don\'t fit in guides — plus lifetime updates as the ecosystem moves.' },
+      { q: 'What format is it?', a: 'PDF + Notion vault, DRM-free. Read it anywhere, copy the configs freely.' },
+      { q: 'Do I need expensive hardware?', a: 'No — Tier 0 (the machine you own) has its own track. The Playbook tells you exactly when an upgrade is worth it, and when it isn\'t.' },
+      { q: 'Refunds?', a: '14 days, no questions asked. If it doesn\'t save you its price within a quarter, we don\'t want your money.' },
+    ]
+  : [
+      { q: 'É só o conteúdo do site reempacotado?', a: 'Não. O Playbook vai mais fundo: planilhas, árvores de decisão, configs prontos para copiar e rotinas de manutenção que não cabem em guias — além de atualizações vitalícias.' },
+      { q: 'Qual o formato?', a: 'PDF + cofre Notion, sem DRM. Leia em qualquer lugar, copie as configs livremente.' },
+      { q: 'Preciso de hardware caro?', a: 'Não — a Tier 0 (a máquina que você tem) tem trilha própria. O Playbook diz exatamente quando o upgrade vale e quando não vale.' },
+      { q: 'Tem reembolso?', a: '14 dias, sem perguntas. Se não economizar o preço dele em um trimestre, não queremos seu dinheiro.' },
+    ];
+---
+
+<section class="relative overflow-hidden py-20 text-white" style="background: oklch(0.14 0.02 258);">
+  <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 50% -10%, var(--hero-a), transparent 55%), radial-gradient(ellipse at 90% 100%, var(--hero-b), transparent 50%);" aria-hidden="true" />
+  <div class="shell max-w-3xl text-center">
+    <p class="eyebrow mx-auto" style="background: rgb(255 255 255 / 0.12); color: var(--accent);">{d.playbook.eyebrow}</p>
+    <h1 class="mt-4 font-display text-display font-bold">{d.playbook.title}</h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-white/75">{d.playbook.sub}</p>
+    <div class="mt-8 flex flex-col items-center gap-3">
+      <p class="font-display text-6xl font-bold">
+        {d.playbook.price}
+        <span class="ml-2 align-middle font-sans text-base font-medium text-white/60">{d.playbook.priceNote}</span>
+      </p>
+      <a
+        href={playbookUrl()}
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+        class="mt-2 inline-flex h-14 items-center gap-2 rounded-full bg-accent px-10 font-bold text-[oklch(0.18_0.03_240)] shadow-pop transition-all hover:-translate-y-0.5 hover:bg-accent-strong"
+      >
+        <Icon name="download" class="h-5 w-5" />
+        {d.playbook.cta}
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 lg:py-24">
+  <div class="shell">
+    <h2 class="text-center font-display text-headline font-bold text-ink" data-reveal>
+      {en ? 'Inside the Playbook' : 'Dentro do Playbook'}
+    </h2>
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        modules.map(([num, title, body], i) => (
+          <div class="rounded-3xl bg-surface p-6 shadow-card ring-1 ring-line" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <p class="font-mono text-sm font-bold text-accent-strong">{num}</p>
+            <h3 class="mt-2 font-display text-lg font-bold text-ink">{title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="border-y border-line bg-sunken/50 py-16">
+  <div class="shell max-w-2xl">
+    <div class="rounded-3xl bg-surface p-8 text-center shadow-card ring-1 ring-line" data-reveal>
+      <Icon name="shield" class="mx-auto h-10 w-10 text-accent" />
+      <h2 class="mt-4 font-display text-title font-bold text-ink">
+        {en ? 'The "it pays for itself" guarantee' : 'A garantia "se paga sozinho"'}
+      </h2>
+      <p class="mt-3 leading-relaxed text-muted">
+        {en
+          ? 'Follow Tier 1 of the Playbook and the average reader cancels $40–60/month of subscriptions. If the book doesn\'t cover its own price in saved fees within 90 days, email us for a full refund.'
+          : 'Siga a Tier 1 do Playbook e o leitor médio cancela $40–60/mês de assinaturas. Se o livro não cobrir o próprio preço em taxas economizadas em 90 dias, escreva para reembolso integral.'}
+      </p>
+      <p class="mt-4 font-mono text-sm font-bold text-accent-strong">14-day refund · lifetime updates</p>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 lg:py-24">
+  <div class="shell max-w-3xl">
+    <h2 class="text-center font-display text-headline font-bold text-ink" data-reveal>
+      {en ? 'Questions, answered' : 'Perguntas, respondidas'}
+    </h2>
+    <div class="mt-8">
+      <FaqList faqs={faqs} />
+    </div>
+  </div>
+</section>
+
+<NewsletterCTA locale={locale} />
+<Disclosure text={d.footer.disclosure} class="mb-10" />
+<JsonLd schema={productJsonLd({ name: d.playbook.title, description: d.playbook.sub, price: PLAYBOOK.price, url: playbookUrl() })} />

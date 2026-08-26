@@ -1,0 +1,15 @@
+---
+import Base from '@/layouts/Base.astro';
+import NewsIndexPage from '@/components/pages/NewsIndexPage.astro';
+import { getCollection } from 'astro:content';
+
+const entries = await getCollection('news', (e) => e.data.locale === 'en');
+---
+
+<Base
+  title="News — fresh signal, zero noise | AIVerseWeb"
+  description="Curated updates on open models, local-AI hardware, tooling, research and licensing. Weekly signal for people who run AI locally."
+  path="/news"
+>
+  <NewsIndexPage locale="en" entries={entries} />
+</Base>

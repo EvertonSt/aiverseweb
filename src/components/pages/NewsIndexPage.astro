@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '../ui/Icon.astro';
+import { t, type Locale } from '@/i18n/ui';
+import { fmtDate } from '@/lib/format';
+import { slugOf } from '@/lib/slug';
+
+interface Props {
+  locale: Locale;
+  entries: Awaited<ReturnType<typeof getCollection<'news'>>>;
+}
+const { locale, entries } = Astro.props;
+const d = t(locale);
+const en = locale === 'en';
+const published = entries.filter((e) => !e.data.draft).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
+const base = en ? '/news' : '/pt/news';
+
+const catColor: Record<string, string> = {
+  models: 'text-accent-ink bg-accent-soft',
+  hardware: 'text-violet bg-violet-soft',
+  tools: 'text-accent-ink bg-accent-soft',
+  research: 'text-violet bg-violet-soft',
+  policy: 'text-muted bg-sunken',
+};
+---
+
+<section class="relative overflow-hidden py-16 text-white" style="background: oklch(0.14 0.02 258);">
+  <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 85% 0%, var(--hero-b), transparent 50%);" aria-hidden="true" />
+  <div class="shell max-w-3xl text-center">
+    <p class="eyebrow mx-auto" style="background: rgb(255 255 255 / 0.12); color: var(--accent);">{d.nav.news}</p>
+    <h1 class="mt-4 font-display text-display font-bold">
+      {en ? 'Fresh signal, zero noise' : 'Sinal fresco, zero ruído'}
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-white/75">
+      {en
+        ? 'Curated summaries of what actually matters for people running AI locally. Also available as RSS.'
+        : 'Resumos curados do que realmente importa para quem roda IA local. Também disponível via RSS.'}
+    </p>
+    <a href="/rss.xml" class="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-white/10 px-5 text-sm font-semibold text-white ring-1 ring-white/20 hover:bg-white/20">
+      <Icon name="rss" class="h-4 w-4" />
+      RSS
+    </a>
+  </div>
+</section>
+
+<section class="py-14 lg:py-20">
+  <div class="shell max-w-3xl">
+    {
+      !en && (
+        <div class="mb-8 rounded-2xl bg-accent-soft px-6 py-4 text-sm font-semibold text-accent-ink">
+          {d.misc.comingSoon} — as notícias em português chegam em breve. Abaixo, as edições em inglês.
+        </div>
+      )
+    }
+
+    <ol class="relative space-y-8 before:absolute before:bottom-2 before:left-[0.4rem] before:top-2 before:w-px before:bg-line">
+      {
+        published.map((entry) => (
+          <li class="relative pl-8" id={slugOf(entry.id)}>
+            <span class="absolute left-0 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent bg-surface" aria-hidden="true" />
+            <article>
+              <p class="font-mono text-xs uppercase tracking-wide text-muted">
+                {fmtDate(entry.data.pubDate, locale)}
+                <span class={`ml-2 rounded-full px-2 py-0.5 text-[0.65rem] font-bold ${catColor[entry.data.category] ?? 'bg-sunken text-muted'}`}>
+                  {entry.data.category}
+                </span>
+              </p>
+              <h2 class="mt-2 font-display text-title font-bold text-ink">{entry.data.title}</h2>
+              <p class="mt-2 leading-relaxed text-muted">{entry.data.description}</p>
+              {!en && <span class="mt-2 inline-block rounded-full bg-sunken px-2 py-0.5 text-[0.65rem] font-bold uppercase text-muted">EN</span>}
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

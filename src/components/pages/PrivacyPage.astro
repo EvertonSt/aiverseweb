@@ -1,0 +1,56 @@
+---
+import { SITE } from '@/lib/site';
+import { t, type Locale } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const en = locale === 'en';
+
+const enSections = [
+  ['1. What we collect', 'Essential, first-party storage only: your theme preference and cookie consent choices (localStorage). Newsletter emails are stored by our email provider solely to deliver The Signal. Nothing else is collected, and no third-party scripts run without your consent.'],
+  ['2. Cookies & consent', 'We use no tracking cookies by default. Optional categories (embedded media, future anonymous analytics) load only after explicit consent via the privacy panel, and you can withdraw at any time using the "Privacy" chip.'],
+  ['3. Affiliate links', 'Some outbound links (hardware retailers, digital storefronts) are affiliate links, marked with "sponsored" rel attributes. Clicking them may set third-party cookies governed by those vendors\' own policies.'],
+  ['4. Your rights (GDPR/LGPD)', 'You may request access, correction or deletion of any data associated with your email (newsletter only). Email us and we action it within 30 days.'],
+  ['5. Contact', `Privacy questions: ${SITE.email}.`],
+];
+
+const ptSections = [
+  ['1. O que coletamos', 'Apenas armazenamento essencial de primeira parte: sua preferência de tema e escolhas de consentimento (localStorage). E-mails da newsletter ficam com nosso provedor de e-mail exclusivamente para entregar The Signal. Nada mais é coletado e nenhum script de terceiros roda sem seu consentimento.'],
+  ['2. Cookies e consentimento', 'Não usamos cookies de rastreamento por padrão. Categorias opcionais (mídia incorporada, futuras métricas anônimas) só carregam após consentimento explícito no painel de privacidade, e você pode revogar quando quiser pelo botão "Privacidade".'],
+  ['3. Links de afiliados', 'Alguns links externos (lojas de hardware, vitrines digitais) são de afiliados, marcados com atributo rel "sponsored". Clicar pode definir cookies de terceiros regidos pelas políticas desses fornecedores.'],
+  ['4. Seus direitos (LGPD/GDPR)', 'Você pode solicitar acesso, correção ou eliminação de dados vinculados ao seu e-mail (apenas newsletter). Escreva para nós e agimos em até 30 dias.'],
+  ['5. Contato', `Dúvidas de privacidade: ${SITE.email}.`],
+];
+
+const sections = en ? enSections : ptSections;
+const updated = en ? 'Last updated: August 2026' : 'Última atualização: agosto de 2026';
+---
+
+<section class="border-b border-line bg-sunken/60 py-14">
+  <div class="shell max-w-3xl">
+    <p class="eyebrow">{d.misc.privacy}</p>
+    <h1 class="mt-4 font-display text-headline font-bold text-ink">
+      {en ? 'Privacy Policy' : 'Política de Privacidade'}
+    </h1>
+    <p class="mt-2 text-sm text-muted">{updated}</p>
+  </div>
+</section>
+
+<article class="shell max-w-3xl py-12 lg:py-16">
+  <p class="leading-relaxed text-muted">
+    {en
+      ? 'Short version: this site is local-first about your data too. We collect almost nothing, on purpose.'
+      : 'Versão curta: este site é local-first também com seus dados. Coletamos quase nada, de propósito.'}
+  </p>
+  {
+    sections.map(([title, body]) => (
+      <section class="mt-9">
+        <h2 class="font-display text-title font-bold text-ink">{title}</h2>
+        <p class="mt-3 leading-relaxed text-muted">{body}</p>
+      </section>
+    ))
+  }
+</article>

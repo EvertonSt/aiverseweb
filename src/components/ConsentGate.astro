@@ -1,0 +1,248 @@
+---
+import Icon from './ui/Icon.astro';
+import { t, type Locale } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+---
+
+<div data-consent class="consent-root" role="region" aria-label={d.consent.title}>
+  <div class="shell pb-5">
+    <div class="rounded-2xl bg-surface p-6 shadow-pop ring-1 ring-line md:p-7">
+      <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+        <div class="max-w-2xl space-y-2">
+          <h2 class="flex items-center gap-2 font-display text-lg font-bold text-ink">
+            <Icon name="shield" class="h-5 w-5 text-accent" />
+            {d.consent.title}
+          </h2>
+          <p class="text-sm leading-relaxed text-muted">
+            {d.consent.body}
+            <a class="text-accent-strong underline underline-offset-4" href={locale === 'pt' ? '/pt/privacy' : '/privacy'}>
+              {d.misc.privacy}
+            </a>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" data-consent-reject class="btn-consent btn-ghost">{d.consent.essential}</button>
+          <button type="button" data-consent-prefs class="btn-consent btn-ghost">{d.consent.prefs}</button>
+          <button type="button" data-consent-accept class="btn-consent btn-primary">{d.consent.acceptAll}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<dialog data-consent-dialog class="consent-dialog">
+  <form method="dialog" data-consent-form class="space-y-5">
+    <h2 class="font-display text-xl font-bold text-ink">{d.consent.prefs}</h2>
+
+    <label class="switch-row" aria-disabled="true">
+      <span>
+        <span class="block font-semibold text-ink">{d.consent.essentialT}</span>
+        <span class="block text-xs text-muted">{d.consent.essentialD}</span>
+      </span>
+      <input type="checkbox" checked disabled class="switch" />
+    </label>
+
+    <label class="switch-row cursor-pointer">
+      <span>
+        <span class="block font-semibold text-ink">{d.consent.mediaT}</span>
+        <span class="block text-xs text-muted">{d.consent.mediaD}</span>
+      </span>
+      <input type="checkbox" name="experience" class="switch" data-consent-experience />
+    </label>
+
+    <label class="switch-row cursor-pointer">
+      <span>
+        <span class="block font-semibold text-ink">{d.consent.marketingT}</span>
+        <span class="block text-xs text-muted">{d.consent.marketingD}</span>
+      </span>
+      <input type="checkbox" name="marketing" class="switch" data-consent-marketing />
+    </label>
+
+    <div class="flex flex-wrap justify-end gap-3 pt-1">
+      <button type="button" data-dialog-close class="btn-consent btn-ghost text-ink!">{d.consent.cancel}</button>
+      <button type="submit" class="btn-consent btn-primary">{d.consent.save}</button>
+    </div>
+  </form>
+</dialog>
+
+<button type="button" data-consent-reopen class="consent-chip" title={d.consent.prefs}>
+  <Icon name="lock" class="h-4 w-4" />
+  {d.consent.reopen}
+</button>
+
+<style is:global>
+  .consent-root {
+    display: none;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 80;
+  }
+  html.js .consent-root.is-open {
+    display: block;
+  }
+  .btn-consent {
+    display: inline-flex;
+    align-items: center;
+    height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s var(--ease-expo);
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: oklch(0.18 0.03 240);
+  }
+  .btn-primary:hover {
+    background: var(--accent-strong);
+  }
+  .btn-ghost {
+    background: var(--sunken);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .btn-ghost:hover {
+    background: var(--accent-soft);
+  }
+  .consent-dialog {
+    border: none;
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    max-width: min(30rem, 92vw);
+    width: 100%;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-pop);
+  }
+  .consent-dialog::backdrop {
+    background: oklch(0.12 0.02 258 / 0.6);
+  }
+  .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem 1rem;
+    border-radius: 0.875rem;
+    background: var(--sunken);
+  }
+  .switch {
+    appearance: none;
+    width: 2.75rem;
+    height: 1.6rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--line);
+    position: relative;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+  }
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 0.2rem;
+    left: 0.2rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: 0 1px 3px oklch(0 0 0 / 0.3);
+    transition: transform 0.2s var(--ease-expo);
+  }
+  .switch:checked {
+    background: var(--accent);
+  }
+  .switch:checked::after {
+    transform: translateX(1.15rem);
+  }
+  .switch:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .consent-chip {
+    position: fixed;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 39;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.5rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s var(--ease-expo);
+  }
+  .consent-chip:hover {
+    transform: translateY(-2px);
+  }
+</style>
+
+<script>
+  type Consent = { essential: true; experience: boolean; marketing: boolean; ts: number };
+  const KEY = 'aiv.consent.v1';
+
+  const read = (): Consent | null => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as Partial<Consent>;
+      if (typeof parsed.experience !== 'boolean' || typeof parsed.marketing !== 'boolean') return null;
+      return { essential: true, experience: parsed.experience, marketing: parsed.marketing, ts: parsed.ts ?? Date.now() };
+    } catch {
+      return null;
+    }
+  };
+
+  const emit = (consent: Consent) => {
+    window.dispatchEvent(new CustomEvent<Consent>('aiv-consent', { detail: consent }));
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-consent]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-consent-dialog]');
+
+  const save = (partial: Pick<Consent, 'experience' | 'marketing'>) => {
+    const consent: Consent = { essential: true, ...partial, ts: Date.now() };
+    localStorage.setItem(KEY, JSON.stringify(consent));
+    root?.classList.remove('is-open');
+    dialog?.close();
+    emit(consent);
+  };
+
+  const stored = read();
+  window.setTimeout(() => {
+    if (!stored) root?.classList.add('is-open');
+    else emit(stored);
+  }, 400);
+
+  document.querySelector('[data-consent-accept]')?.addEventListener('click', () => save({ experience: true, marketing: true }));
+  document.querySelector('[data-consent-reject]')?.addEventListener('click', () => save({ experience: false, marketing: false }));
+  document.querySelector('[data-consent-prefs]')?.addEventListener('click', () => {
+    if (!dialog) return;
+    const exp = dialog.querySelector<HTMLInputElement>('[data-consent-experience]');
+    const mkt = dialog.querySelector<HTMLInputElement>('[data-consent-marketing]');
+    const current = read();
+    if (exp) exp.checked = current?.experience ?? false;
+    if (mkt) mkt.checked = current?.marketing ?? false;
+    dialog.showModal();
+  });
+  document.querySelector('[data-consent-reopen]')?.addEventListener('click', () => dialog?.showModal());
+  document.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog?.close());
+  document.querySelector('[data-consent-form]')?.addEventListener('submit', () => {
+    const exp = dialog?.querySelector<HTMLInputElement>('[data-consent-experience]')?.checked ?? false;
+    const mkt = dialog?.querySelector<HTMLInputElement>('[data-consent-marketing]')?.checked ?? false;
+    save({ experience: exp, marketing: mkt });
+  });
+</script>

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ollama",
+    "name": "Ollama",
+    "category": "runtime",
+    "platforms": ["macOS", "Windows", "Linux"],
+    "price": "oss",
+    "desc": { "en": "The on-ramp to local AI: one command downloads and runs models, serves an OpenAI-compatible API on localhost.", "pt": "A porta de entrada da IA local: um comando baixa e roda modelos, e serve uma API compatível com OpenAI no localhost." },
+    "url": "https://ollama.com",
+    "featured": true
+  },
+  {
+    "id": "lm-studio",
+    "name": "LM Studio",
+    "category": "runtime",
+    "platforms": ["macOS", "Windows", "Linux"],
+    "price": "freemium",
+    "desc": { "en": "Polished GUI to discover, download, chat and serve models — with a built-in local server and per-model GPU offload control.", "pt": "GUI refinada para descobrir, baixar, conversar e servir modelos — com servidor local embutido e controle de offload por modelo." },
+    "url": "https://lmstudio.ai",
+    "featured": true
+  },
+  {
+    "id": "llama-cpp",
+    "name": "llama.cpp",
+    "category": "runtime",
+    "platforms": ["macOS", "Windows", "Linux"],
+    "price": "oss",
+    "desc": { "en": "The C++ engine underneath most of the ecosystem. Maximum control, GGUF quantization, runs on toasters.", "pt": "O motor C++ por trás de quase todo o ecossistema. Controle máximo, quantização GGUF, roda em torradeira." },
+    "url": "https://github.com/ggml-org/llama.cpp"
+  },
+  {
+    "id": "open-webui",
+    "name": "Open WebUI",
+    "category": "ui",
+    "platforms": ["Docker", "Python", "Linux", "Windows", "macOS"],
+    "price": "oss",
+    "desc": { "en": "Self-hosted ChatGPT-style interface for Ollama/OpenAI APIs: accounts, RAG, tools, multi-model chat.", "pt": "Interface self-hosted estilo ChatGPT para APIs Ollama/OpenAI: contas, RAG, ferramentas e chat multi-modelo." },
+    "url": "https://openwebui.com",
+    "featured": true
+  },
+  {
+    "id": "jan",
+    "name": "Jan",
+    "category": "ui",
+    "platforms": ["macOS", "Windows", "Linux"],
+    "price": "oss",
+    "desc": { "en": "Open-source ChatGPT alternative with a clean desktop app and local API server.", "pt": "Alternativa open-source ao ChatGPT com app desktop limpo e servidor API local." },
+    "url": "https://jan.ai"
+  },
+  {
+    "id": "koboldcpp",
+    "name": "KoboldCpp",
+    "category": "runtime",
+    "platforms": ["Windows", "Linux", "macOS"],
+    "price": "oss",
+    "desc": { "en": "Single-file llama.cpp distribution beloved by roleplayers: storytelling UI, vision, TTS bundled.", "pt": "Distribuição de arquivo único do llama.cpp amada pelo público de RP: UI de narrativa, visão e TTS inclusos." },
+    "url": "https://github.com/LostRuins/koboldcpp"
+  },
+  {
+    "id": "sillytavern",
+    "name": "SillyTavern",
+    "category": "ui",
+    "platforms": ["Windows", "macOS", "Linux", "Docker"],
+    "price": "oss",
+    "desc": { "en": "Character-driven front-end for local models: personas, lorebooks, group chats.", "pt": "Front-end orientado a personagens para modelos locais: personas, lorebooks e chats em grupo." },
+    "url": "https://docs.sillytavern.app"
+  },
+  {
+    "id": "comfyui",
+    "name": "ComfyUI",
+    "category": "workflow",
+    "platforms": ["Windows", "macOS", "Linux"],
+    "price": "oss",
+    "desc": { "en": "Node-graph engine for image/video generation pipelines — the power tool of local diffusion.", "pt": "Motor de grafos para pipelines de geração de imagem/vídeo — a ferramenta profissional da difusão local." },
+    "url": "https://www.comfy.org",
+    "featured": true
+  },
+  {
+    "id": "invokeai",
+    "name": "InvokeAI",
+    "category": "workflow",
+    "platforms": ["Windows", "macOS", "Linux"],
+    "price": "oss",
+    "desc": { "en": "Studio-grade interface for SD/FLUX with canvas, inpainting and queue management.", "pt": "Interface nível estúdio para SD/FLUX com canvas, inpainting e gerenciamento de fila." },
+    "url": "https://invoke-ai.github.io/InvokeAI"
+  },
+  {
+    "id": "anythingllm",
+    "name": "AnythingLLM",
+    "category": "rag",
+    "platforms": ["Windows", "macOS", "Linux", "Docker"],
+    "price": "oss",
+    "desc": { "en": "All-in-one desktop RAG: drop documents in, chat with citations, fully offline.", "pt": "RAG desktop tudo-em-um: jogue documentos, converse com citações, 100% offline." },
+    "url": "https://anythingllm.com"
+  },
+  {
+    "id": "vllm",
+    "name": "vLLM",
+    "category": "runtime",
+    "platforms": ["Linux", "Docker"],
+    "price": "oss",
+    "desc": { "en": "High-throughput inference server for when you graduate to multi-GPU or serve a household.", "pt": "Servidor de inferência de alto throughput para quando você evoluir a multi-GPU ou servir a casa toda." },
+    "url": "https://docs.vllm.ai"
+  },
+  {
+    "id": "whisper-cpp",
+    "name": "whisper.cpp",
+    "category": "audio",
+    "platforms": ["macOS", "Windows", "Linux"],
+    "price": "oss",
+    "desc": { "en": "CPU-friendly speech-to-text in a single binary — transcribe meetings without any GPU.", "pt": "Fala-para-texto amigável à CPU num binário único — transcreva reuniões sem GPU nenhuma." },
+    "url": "https://github.com/ggml-org/whisper.cpp"
+  }
+]

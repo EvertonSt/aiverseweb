@@ -1,0 +1,53 @@
+[
+  {
+    "id": "cpu",
+    "name": { "en": "Tier 0 · What you already own", "pt": "Tier 0 · O que você já tem" },
+    "costUSD": "$0",
+    "vram": "CPU RAM only",
+    "runs": { "en": "Models up to ~8B at readable speeds (Qwen3 4B is the sweet spot), plus Whisper and image gen on Apple silicon.", "pt": "Modelos até ~8B em velocidades legíveis (Qwen3 4B é o ponto ideal), além de Whisper e geração de imagem em Apple silicon." },
+    "pros": { "en": "• Zero investment\n• Perfect for testing the waters\n• Apple silicon Macs punch far above their class", "pt": "• Investimento zero\n• Perfeito para testar as águas\n• Macs com Apple silicon rendem muito acima da classe" },
+    "cons": { "en": "• Slow for big models\n• Image gen is painful on CPU", "pt": "• Lento para modelos grandes\n• Gerar imagem na CPU é sofrível" },
+    "gpuQuery": ""
+  },
+  {
+    "id": "budget-12",
+    "name": { "en": "Tier 1 · The 12GB entry", "pt": "Tier 1 · A entrada 12GB" },
+    "costUSD": "$250–400 (used RTX 3060 12GB)",
+    "vram": "12 GB",
+    "runs": { "en": "8B–14B models at Q4–Q6 with real context, SDXL image gen, Whisper, embeddings. The classic first rig.", "pt": "Modelos de 8B–14B em Q4–Q6 com contexto real, SDXL, Whisper e embeddings. O clássico primeiro rig." },
+    "pros": { "en": "• Cheapest true AI GPU\n• Huge second-hand market\n• Runs 90% of daily-driver workloads", "pt": "• GPU de IA mais barata\n• Mercado de usadas enorme\n• Roda 90% das cargas do dia a dia" },
+    "cons": { "en": "• 70B-class models are out of reach\n• Older architecture (no FP8)", "pt": "• Modelos 70B ficam fora de alcance\n• Arquitetura antiga (sem FP8)" },
+    "gpuQuery": "RTX 3060 12GB",
+    "featured": true
+  },
+  {
+    "id": "sweet-24",
+    "name": { "en": "Tier 2 · The 24GB sweet spot", "pt": "Tier 2 · O ponto doce 24GB" },
+    "costUSD": "$700–1600 (used RTX 3090 → RTX 4060 Ti 16GB / 5060 Ti 16GB)",
+    "vram": "16–24 GB",
+    "runs": { "en": "32B reasoning models, Qwen3 30B-A3B at speed, FLUX image generation, serious RAG with long context.", "pt": "Modelos de raciocínio 32B, Qwen3 30B-A3B a toda velocidade, FLUX, RAG sério com contexto longo." },
+    "pros": { "en": "• 32B-class local reasoning\n• FLUX-class image gen\n• Used 3090 = best VRAM-per-dollar ever", "pt": "• Raciocínio local classe 32B\n• Geração de imagem classe FLUX\n• 3090 usada = melhor VRAM-por-dólar da história" },
+    "cons": { "en": "• Used-market lottery on the 3090\n• Power draw needs a decent PSU", "pt": "• Loteria no mercado de usadas (3090)\n• Consumo exige fonte decente" },
+    "gpuQuery": "RTX 3090 24GB"
+  },
+  {
+    "id": "mac-unified",
+    "name": { "en": "Tier 3 · Mac unified memory", "pt": "Tier 3 · Memória unificada do Mac" },
+    "costUSD": "$1400–3500 (M-series, 32–64GB unified)",
+    "vram": "24–48 GB unified",
+    "runs": { "en": "70B-class models quietly on a desk, excellent Whisper/audio, decent image gen. One cable, no jet engine.", "pt": "Modelos classe 70B em silêncio sobre a mesa, áudio excelente, imagem decente. Um cabo, zero turbina." },
+    "pros": { "en": "• Huge unified memory for LLMs\n• Silent and efficient\n• Best watts-per-token in the house", "pt": "• Memória unificada enorme para LLMs\n• Silencioso e eficiente\n• Melhor watts-por-token da casa" },
+    "cons": { "en": "• Image gen slower than NVIDIA\n• Not upgradeable — buy the RAM you'll need", "pt": "• Geração de imagem mais lenta que NVIDIA\n• Sem upgrade — compre a RAM que vai precisar" },
+    "gpuQuery": "Mac Studio M-series"
+  },
+  {
+    "id": "pro-multi",
+    "name": { "en": "Tier 4 · Pro multi-GPU", "pt": "Tier 4 · Multi-GPU profissional" },
+    "costUSD": "$3500+ (2× RTX 3090/4090, or 5090)",
+    "vram": "48 GB+",
+    "runs": { "en": "70B at Q4 comfortably, 100B+ MoEs, fine-tuning your own models, serving the whole family or office.", "pt": "70B em Q4 com folga, MoEs de 100B+, fine-tuning dos seus próprios modelos, servindo família ou escritório." },
+    "pros": { "en": "• Frontier-adjacent, fully private\n• Fine-tuning becomes practical\n• Can pay for itself hosting for others", "pt": "• Quase-fronteira, 100% privado\n• Fine-tuning vira rotina viável\n• Pode se pagar hospedando para outros" },
+    "cons": { "en": "• Real money and a real PSU\n• Heat and noise need planning", "pt":"• Dinheiro de verdade e fonte de verdade\n• Calor e ruído pedem planejamento" },
+    "gpuQuery": "RTX 4090 24GB"
+  }
+]

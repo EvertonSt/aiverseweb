@@ -1,0 +1,13 @@
+---
+import Base from '@/layouts/Base.astro';
+import VramToolPage from '@/components/pages/VramToolPage.astro';
+---
+
+<Base
+  title="Calculadora de VRAM — o modelo vai caber? | AIVerseWeb"
+  description="Estime a VRAM de qualquer LLM local: parâmetros × quantização × contexto = pesos + cache KV + overhead, casado com faixas de hardware."
+  path="/tools/vram"
+  locale="pt"
+>
+  <VramToolPage locale="pt" />
+</Base>

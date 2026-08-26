@@ -1,0 +1,92 @@
+---
+import ModelExplorer from '../islands/ModelExplorer.tsx';
+import AdSlot from '../AdSlot.astro';
+import { MODELS, TASK_LABELS, ls } from '@/lib/data';
+import { t, explorer, type Locale } from '@/i18n/ui';
+import { datasetJsonLd } from '@/lib/seo';
+import JsonLd from '../JsonLd.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const en = locale === 'en';
+
+const explorerModels = MODELS.map((m) => ({
+  id: m.id,
+  name: m.name,
+  family: m.family,
+  paramsB: m.paramsB,
+  ctx: m.ctx,
+  license: m.license,
+  tasks: m.tasks as string[],
+  vramQ4: m.vramQ4,
+  desc: ls(m.desc, locale),
+  tags: m.tags,
+  hf: m.hf,
+  recommended: m.recommended ?? false,
+}));
+
+const taskLabels = Object.fromEntries(Object.entries(TASK_LABELS).map(([k, v]) => [k, v[locale]]));
+---
+
+<section class="relative overflow-hidden py-16 text-white" style="background: oklch(0.14 0.02 258);">
+  <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 20% 0%, var(--hero-b), transparent 55%);" aria-hidden="true" />
+  <div class="shell max-w-3xl text-center">
+    <p class="eyebrow mx-auto" style="background: rgb(255 255 255 / 0.12); color: var(--accent);">{d.modelsTeaser.eyebrow}</p>
+    <h1 class="mt-4 font-display text-display font-bold">
+      {en ? 'Every model your machine can run' : 'Todo modelo que sua máquina roda'}
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-white/75">
+      {en
+        ? 'Filter by what you actually own. VRAM numbers assume the community-standard Q4_K_M quantization; context and licenses included.'
+        : 'Filtre pelo que você realmente tem. Os números de VRAM assumem a quantização padrão da comunidade Q4_K_M; contexto e licenças inclusos.'}
+    </p>
+  </div>
+</section>
+
+<section class="py-12 lg:py-16">
+  <div class="shell">
+    <ModelExplorer client:visible models={explorerModels} labels={explorer[locale]} taskLabels={taskLabels} />
+
+    <noscript>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          MODELS.map((m) => (
+            <li class="rounded-2xl bg-surface p-5 shadow-card ring-1 ring-line">
+              <h2 class="font-display font-bold text-ink">
+                {m.name} <span class="font-mono text-sm text-accent-strong">{m.vramQ4}GB</span>
+              </h2>
+              <p class="mt-1 text-sm text-muted">{ls(m.desc, locale)}</p>
+              <a class="text-sm font-semibold text-accent-strong underline" href={m.hf}>
+                Hugging Face
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </noscript>
+
+    <div data-models-static class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        MODELS.map((m) => (
+          <article id={`s-${m.id}`} class="scroll-mt-24 rounded-2xl bg-surface p-5 shadow-card ring-1 ring-line">
+            <h2 class="font-display font-bold text-ink">
+              {m.name}
+              {m.recommended && <span class="ml-2 text-xs font-bold text-accent-strong">★</span>}
+            </h2>
+            <p class="mt-1 font-mono text-xs text-muted">
+              {m.paramsB}B · {m.vramQ4}GB · {m.license}
+            </p>
+            <p class="mt-2 text-sm text-muted">{ls(m.desc, locale)}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <AdSlot locale={locale} slotId="models-footer" />
+  </div>
+</section>
+
+<JsonLd schema={datasetJsonLd()} />

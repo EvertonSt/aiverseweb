@@ -1,0 +1,67 @@
+---
+import Icon from '../ui/Icon.astro';
+import AdSlot from '../AdSlot.astro';
+import Disclosure from '../Disclosure.astro';
+import NewsletterCTA from '../sections/NewsletterCTA.astro';
+import { t, type Locale } from '@/i18n/ui';
+import { fmtDate } from '@/lib/format';
+
+interface Props {
+  locale: Locale;
+  entry: {
+    id: string;
+    data: {
+      title: string;
+      description: string;
+      pubDate: Date;
+      updatedDate?: Date;
+      minutes: number;
+      tags: string[];
+    };
+  };
+  // MDX's compiled component type isn't publicly exported; unknown breaks JSX usage.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  Content: any;
+}
+const { locale, entry, Content } = Astro.props;
+const d = t(locale);
+const en = locale === 'en';
+const base = en ? '/guides' : '/pt/guides';
+---
+
+<section class="relative overflow-hidden py-14 text-white" style="background: oklch(0.14 0.02 258);">
+  <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 20% 0%, var(--hero-a), transparent 50%);" aria-hidden="true" />
+  <div class="shell max-w-3xl">
+    <a href={base} class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+      <Icon name="chevron-left" class="h-4 w-4" />
+      {d.nav.guides}
+    </a>
+    <h1 class="mt-4 font-display text-headline font-bold">{entry.data.title}</h1>
+    <p class="mt-3 text-lg text-white/70">{entry.data.description}</p>
+    <p class="mt-4 font-mono text-xs text-white/50">
+      {d.misc.published} {fmtDate(entry.data.pubDate, locale)}
+      {entry.data.updatedDate && ` · ${d.misc.updated} ${fmtDate(entry.data.updatedDate, locale)}`}
+      {' · '}
+      {entry.data.minutes} {d.misc.minRead}
+    </p>
+  </div>
+</section>
+
+<article class="shell max-w-3xl py-12 lg:py-16">
+  <div class="prose-aiv text-ink">
+    <Content />
+  </div>
+
+  <div class="mt-10 flex flex-wrap gap-2">
+    {
+      entry.data.tags.map((tag) => (
+        <span class="rounded-full bg-sunken px-3 py-1 font-mono text-xs text-muted">#{tag}</span>
+      ))
+    }
+  </div>
+
+  <Disclosure text={d.footer.disclosure} class="mt-8" />
+  <AdSlot locale={locale} slotId="guide-footer" />
+</article>
+
+<NewsletterCTA locale={locale} />

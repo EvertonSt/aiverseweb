@@ -1,0 +1,242 @@
+---
+import TerminalHero from '../sections/TerminalHero.astro';
+import NewsletterCTA from '../sections/NewsletterCTA.astro';
+import Icon from '../ui/Icon.astro';
+import { MODELS, TOOLS, ls } from '@/lib/data';
+import { t, localizedPath, type Locale } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const lp = (p: string) => localizedPath(locale, p);
+
+const pillars = [
+  { icon: 'cpu' as const, title: d.pillars.learn.title, desc: d.pillars.learn.desc, href: lp('/local-ai') },
+  { icon: 'layers' as const, title: d.pillars.browse.title, desc: d.pillars.browse.desc, href: lp('/models') },
+  { icon: 'terminal' as const, title: d.pillars.tools.title, desc: d.pillars.tools.desc, href: lp('/local-ai#tools') },
+  { icon: 'calculator' as const, title: d.pillars.save.title, desc: d.pillars.save.desc, href: lp('/local-ai#roi') },
+];
+
+const featuredModels = MODELS.filter((m) => m.recommended).slice(0, 6);
+const latestNewsLocale = locale;
+---
+
+<TerminalHero />
+
+<section class="border-b border-line py-14">
+  <div class="shell grid grid-cols-3 gap-6 text-center">
+    {
+      [
+        { v: `${MODELS.length}+`, label: d.hero.statModels },
+        { v: `${TOOLS.length}`, label: d.hero.statTools },
+        { v: '$1,000+', label: d.hero.statSavings },
+      ].map((s, i) => (
+        <div data-reveal style={`--reveal-delay:${i * 80}ms`}>
+          <p class="font-display text-3xl font-bold text-ink md:text-4xl">{s.v}</p>
+          <p class="mt-1 text-xs text-muted md:text-sm">{s.label}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<section class="py-20 lg:py-28">
+  <div class="shell">
+    <div class="mx-auto mb-12 max-w-2xl text-center" data-reveal>
+      <p class="eyebrow mx-auto">{d.pillars.eyebrow}</p>
+      <h2 class="mt-4 font-display text-headline font-bold text-ink">{d.pillars.title}</h2>
+      <p class="mt-3 text-lg text-muted">{d.pillars.sub}</p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {
+        pillars.map((p, i) => (
+          <a
+            href={p.href}
+            class="group flex flex-col rounded-3xl bg-surface p-7 shadow-card ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:shadow-pop"
+            data-reveal
+            style={`--reveal-delay:${i * 70}ms`}
+          >
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-accent-ink">
+              <Icon name={p.icon} class="h-6 w-6" />
+            </span>
+            <h3 class="mt-5 font-display text-xl font-bold text-ink">{p.title}</h3>
+            <p class="mt-2 leading-relaxed text-muted">{p.desc}</p>
+            <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold text-accent-strong">
+              {d.cta.viewAll}
+              <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section id="roi-teaser" class="border-y border-line bg-sunken/50 py-20 lg:py-24">
+  <div class="shell grid items-center gap-10 lg:grid-cols-2">
+    <div data-reveal>
+      <p class="eyebrow">{d.roiTeaser.eyebrow}</p>
+      <h2 class="mt-4 font-display text-headline font-bold text-ink">{d.roiTeaser.title}</h2>
+      <p class="mt-3 text-lg text-muted">{d.roiTeaser.sub}</p>
+      <ul class="mt-6 space-y-3">
+        {
+          [d.roiTeaser.b1, d.roiTeaser.b2, d.roiTeaser.b3].map((b) => (
+            <li class="flex items-start gap-3 text-ink">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-[oklch(0.18_0.03_240)]">
+                <Icon name="check" class="h-3.5 w-3.5" strokeWidth={3} />
+              </span>
+              {b}
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href={lp('/local-ai#roi')}
+        class="mt-8 inline-flex h-13 items-center gap-2 rounded-full bg-accent px-8 font-bold text-[oklch(0.18_0.03_240)] shadow-card transition-all hover:-translate-y-0.5 hover:bg-accent-strong"
+      >
+        <Icon name="calculator" class="h-5 w-5" />
+        {d.roiTeaser.cta}
+      </a>
+      <p class="mt-3 text-xs text-muted">{d.roiTeaser.note}</p>
+    </div>
+
+    <div class="relative" data-reveal style="--reveal-delay:120ms">
+      <div class="animate-ticker rounded-3xl bg-ink p-8 text-bg shadow-pop">
+        <p class="font-mono text-xs uppercase tracking-widest opacity-60">{d.roiTeaser.eyebrow}</p>
+        <p class="mt-4 font-mono text-sm opacity-80">$20 ChatGPT + $20 Claude + $10 Midjourney</p>
+        <p class="mt-2 font-mono text-sm opacity-80">= <span class="font-bold text-accent">$600 / year</span></p>
+        <div class="my-5 border-t border-current/20" />
+        <p class="font-mono text-sm opacity-80">used RTX 3060 12GB … $280 once</p>
+        <p class="mt-4 font-display text-3xl font-bold">7 months → yours forever</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 lg:py-28">
+  <div class="shell">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-6" data-reveal>
+      <div class="max-w-2xl">
+        <p class="eyebrow">{d.modelsTeaser.eyebrow}</p>
+        <h2 class="mt-4 font-display text-headline font-bold text-ink">{d.modelsTeaser.title}</h2>
+        <p class="mt-3 text-lg text-muted">{d.modelsTeaser.sub}</p>
+      </div>
+      <a
+        href={lp('/models')}
+        class="inline-flex h-12 items-center gap-2 rounded-full bg-surface px-6 font-semibold text-ink shadow-card ring-1 ring-line transition-all hover:-translate-y-0.5 hover:ring-accent"
+      >
+        {d.cta.exploreModels}
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        featuredModels.map((m, i) => (
+          <a
+            href={lp(`/models#${m.id}`)}
+            class="rounded-2xl bg-surface p-5 shadow-card ring-1 ring-line transition-all hover:-translate-y-0.5 hover:shadow-pop"
+            data-reveal
+            style={`--reveal-delay:${i * 60}ms`}
+          >
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display font-bold text-ink">{m.name}</h3>
+              <span class="font-mono text-sm font-bold text-accent-strong">{m.vramQ4}GB</span>
+            </div>
+            <p class="mt-2 line-clamp-2 text-sm text-muted">{ls(m.desc, locale)}</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              {m.tasks.map((task) => (
+                <span class="rounded-full bg-violet-soft px-2 py-0.5 text-[0.65rem] font-bold text-violet">
+                  {task}
+                </span>
+              ))}
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+{
+  latestNewsLocale === 'en' && (
+    <section class="border-y border-line bg-sunken/50 py-20">
+      <div class="shell">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-6" data-reveal>
+          <div class="max-w-xl">
+            <p class="eyebrow">{d.newsTeaser.eyebrow}</p>
+            <h2 class="mt-4 font-display text-headline font-bold text-ink">{d.newsTeaser.title}</h2>
+            <p class="mt-3 text-muted">{d.newsTeaser.sub}</p>
+          </div>
+          <a href={lp('/news')} class="inline-flex h-11 items-center gap-2 font-semibold text-accent-strong hover:underline">
+            {d.cta.viewAll} <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+          {[
+            {
+              href: lp('/news'),
+              date: '2026-08-20',
+              title: 'Point releases keep shrinking the VRAM bill',
+              cat: 'models',
+            },
+            {
+              href: lp('/news'),
+              date: '2026-08-05',
+              title: '16GB is the new 12GB: mid-range GPUs grow up',
+              cat: 'hardware',
+            },
+            {
+              href: lp('/news'),
+              date: '2026-07-22',
+              title: 'Tool-calling gets boring (the best kind of news)',
+              cat: 'tools',
+            },
+          ].map((item, i) => (
+            <a
+              href={item.href}
+              class="rounded-2xl bg-surface p-5 shadow-card ring-1 ring-line transition-all hover:-translate-y-0.5 hover:shadow-pop"
+              data-reveal
+              style={`--reveal-delay:${i * 70}ms`}
+            >
+              <p class="font-mono text-xs uppercase tracking-wide text-muted">
+                {item.cat} · {item.date}
+              </p>
+              <h3 class="mt-2 font-display font-bold text-ink">{item.title}</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<section class="py-20 lg:py-24">
+  <div class="shell">
+    <div class="relative overflow-hidden rounded-[2rem] p-8 text-white shadow-pop md:p-12" style="background: linear-gradient(135deg, oklch(0.3 0.08 262), oklch(0.22 0.06 292));" data-reveal>
+      <p class="eyebrow" style="background: rgb(255 255 255 / 0.12); color: #fff;">{d.playbook.eyebrow}</p>
+      <div class="mt-5 grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+        <div>
+          <h2 class="font-display text-headline font-bold">{d.playbook.title}</h2>
+          <p class="mt-3 max-w-xl leading-relaxed text-white/80">{d.playbook.sub}</p>
+        </div>
+        <div class="text-center lg:text-right">
+          <p class="font-display text-5xl font-bold">{d.playbook.price}</p>
+          <p class="mt-1 text-sm text-white/70">{d.playbook.priceNote}</p>
+          <a
+            href={lp('/playbook')}
+            class="mt-5 inline-flex h-13 items-center rounded-full bg-accent px-8 font-bold text-[oklch(0.18_0.03_240)] transition-all hover:-translate-y-0.5 hover:bg-accent-strong"
+          >
+            {d.playbook.cta}
+          </a>
+          <p class="mt-2 text-xs text-white/60">{d.playbook.fineprint}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<NewsletterCTA locale={locale} />

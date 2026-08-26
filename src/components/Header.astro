@@ -1,0 +1,259 @@
+---
+import Logo from './ui/Logo.astro';
+import Icon from './ui/Icon.astro';
+import ThemeToggle from './islands/ThemeToggle.tsx';
+import { localizedPath, splitPath, t, type Locale } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const currentPath = splitPath(Astro.url.pathname).path;
+const altLocale: Locale = locale === 'en' ? 'pt' : 'en';
+
+const nav = [
+  { label: d.nav.localAI, href: localizedPath(locale, '/local-ai') },
+  { label: d.nav.models, href: localizedPath(locale, '/models') },
+  { label: d.nav.guides, href: localizedPath(locale, '/guides') },
+  { label: d.nav.news, href: localizedPath(locale, '/news') },
+  { label: d.nav.glossary, href: localizedPath(locale, '/glossary') },
+  { label: d.nav.playbook, href: localizedPath(locale, '/playbook') },
+];
+---
+
+<header class="site-header sticky top-0 z-50" data-header>
+  <div class="shell flex h-16 items-center justify-between gap-3">
+    <a
+      href={localizedPath(locale, '/')}
+      class="flex shrink-0 items-center gap-2.5"
+      aria-label="AIVerseWeb — home"
+    >
+      <Logo class="h-9 w-9" />
+      <span class="font-display text-lg font-bold tracking-tight text-ink">
+        AIVerse<span class="text-accent">Web</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            data-nav-link
+            class="rounded-full px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:bg-sunken hover:text-ink"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-1.5">
+      <button
+        type="button"
+        data-palette-open
+        class="hidden h-10 items-center gap-2 rounded-full bg-sunken px-4 text-sm text-muted transition-colors hover:text-ink md:inline-flex"
+      >
+        <Icon name="search" class="h-4 w-4" />
+        <span>{d.header.search}</span>
+        <kbd class="rounded-md bg-surface px-1.5 py-0.5 font-mono text-[0.65rem] ring-1 ring-line">⌘K</kbd>
+      </button>
+
+      <ThemeToggle client:load labels={{ light: d.header.lightMode, dark: d.header.darkMode }} />
+
+      <details class="lang-switch relative">
+        <summary
+          class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full text-muted transition-colors hover:bg-sunken hover:text-ink"
+          aria-label={d.header.language}
+        >
+          <Icon name="globe" class="h-4.5 w-4.5" />
+        </summary>
+        <div class="absolute right-0 top-12 z-50 w-36 rounded-2xl bg-surface p-1.5 shadow-pop ring-1 ring-line">
+          <a
+            href={localizedPath(locale, currentPath)}
+            class="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold text-ink"
+            aria-current="true"
+          >
+            {locale === 'pt' ? 'Português' : 'English'}
+            <Icon name="check" class="h-4 w-4 text-accent" />
+          </a>
+          <a
+            href={localizedPath(altLocale, currentPath)}
+            hreflang={altLocale}
+            class="flex items-center rounded-xl px-3 py-2 text-sm text-muted transition-colors hover:bg-sunken hover:text-ink"
+          >
+            {altLocale === 'pt' ? 'Português' : 'English'}
+          </a>
+        </div>
+      </details>
+
+      <button
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-sunken lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        data-drawer-open
+      >
+        <Icon name="menu" class="h-5.5 w-5.5" />
+        <span class="sr-only">{d.header.openMenu}</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-drawer" class="drawer-root lg:hidden" hidden>
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu" data-drawer-panel>
+      <div class="flex items-center justify-between px-5 py-4">
+        <span class="flex items-center gap-2">
+          <Logo class="h-8 w-8" />
+          <span class="font-display font-bold text-ink">AIVerseWeb</span>
+        </span>
+        <button
+          type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted hover:bg-sunken"
+          data-drawer-close
+        >
+          <Icon name="x" class="h-5 w-5" />
+          <span class="sr-only">{d.header.closeMenu}</span>
+        </button>
+      </div>
+
+      <nav class="px-3 pb-4" aria-label="Mobile">
+        <ul class="flex flex-col">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="block rounded-xl px-4 py-3 text-base font-semibold text-ink transition-colors hover:bg-sunken"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href={localizedPath(locale, '/newsletter')}
+              class="block rounded-xl px-4 py-3 text-base font-semibold text-accent-ink"
+            >
+              {d.nav.newsletter}
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        data-palette-open
+        class="mx-5 mb-4 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-sunken text-sm font-semibold text-ink"
+      >
+        <Icon name="search" class="h-4 w-4" />
+        {d.header.search}
+      </button>
+    </div>
+  </div>
+</header>
+
+<style is:global>
+  .site-header {
+    background: color-mix(in oklab, var(--bg) 78%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transition: box-shadow 0.25s var(--ease-expo);
+  }
+  .site-header.is-scrolled {
+    box-shadow: 0 1px 0 var(--line), var(--shadow-card);
+  }
+  [data-nav-link][aria-current='page'] {
+    color: var(--ink);
+    background: var(--sunken);
+  }
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: oklch(0.12 0.02 258 / 0.55);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .drawer-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    width: min(21rem, 88vw);
+    background: var(--surface);
+    box-shadow: var(--shadow-pop);
+    transform: translateX(100%);
+    transition: transform 0.3s var(--ease-expo);
+  }
+  .drawer-root[data-state='open'] .drawer-backdrop {
+    opacity: 1;
+  }
+  .drawer-root[data-state='open'] .drawer-panel {
+    transform: none;
+  }
+  .lang-switch[open] > summary {
+    background: var(--sunken);
+    color: var(--ink);
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-nav-link]').forEach((link) => {
+    if (link.pathname === window.location.pathname) link.setAttribute('aria-current', 'page');
+  });
+
+  const drawer = document.getElementById('mobile-drawer');
+  const opener = document.querySelector<HTMLButtonElement>('[data-drawer-open]');
+  let lastFocused: Element | null = null;
+
+  const setDrawer = (open: boolean) => {
+    if (!drawer || !opener) return;
+    drawer.hidden = false;
+    requestAnimationFrame(() => drawer.setAttribute('data-state', open ? 'open' : 'closed'));
+    opener.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      lastFocused = document.activeElement;
+      drawer.querySelector<HTMLElement>('a, button')?.focus();
+    } else if (lastFocused instanceof HTMLElement) {
+      lastFocused.focus();
+    }
+    if (!open) {
+      window.setTimeout(() => {
+        if (drawer.getAttribute('data-state') === 'closed') drawer.hidden = true;
+      }, 320);
+    }
+  };
+
+  opener?.addEventListener('click', () => setDrawer(true));
+  drawer?.querySelectorAll('[data-drawer-close]').forEach((el) => {
+    el.addEventListener('click', () => setDrawer(false));
+  });
+  drawer?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setDrawer(false);
+    if (e.key !== 'Tab') return;
+    const focusables = drawer.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      last.focus();
+      e.preventDefault();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      first.focus();
+      e.preventDefault();
+    }
+  });
+</script>

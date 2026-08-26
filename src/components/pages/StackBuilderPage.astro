@@ -1,0 +1,51 @@
+---
+import StackBuilderQuiz from '../islands/StackBuilderQuiz.tsx';
+import NewsletterCTA from '../sections/NewsletterCTA.astro';
+import { t, type Locale } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const en = locale === 'en';
+
+const quizLabels = {
+  start: en ? 'Four questions. One stack. Zero subscriptions.' : 'Quatro perguntas. Um stack. Zero assinaturas.',
+  step: (n: number, total: number) => (en ? `Question ${n} of ${total}` : `Pergunta ${n} de ${total}`),
+  back: en ? 'Back' : 'Voltar',
+  next: en ? 'Start' : 'Começar',
+  share: en ? 'Copy shareable link' : 'Copiar link',
+  copied: en ? 'Copied!' : 'Copiado!',
+  redo: en ? 'Redo' : 'Refazer',
+  resultTitle: en ? 'Your stack' : 'Seu stack',
+  runtime: en ? 'Runtime' : 'Runtime',
+  ui: en ? 'Interface' : 'Interface',
+  models: en ? 'Models to install' : 'Modelos para instalar',
+  extras: en ? 'Level-ups' : 'Extras',
+  why: en ? 'Why this stack' : 'Por que este stack',
+};
+---
+
+<section class="relative overflow-hidden py-16 text-white" style="background: oklch(0.14 0.02 258);">
+  <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 50% 0%, var(--hero-b), transparent 55%);" aria-hidden="true" />
+  <div class="shell max-w-3xl text-center">
+    <p class="eyebrow mx-auto" style="background: rgb(255 255 255 / 0.12); color: var(--accent);">{en ? 'Stack builder' : 'Construtor de stack'}</p>
+    <h1 class="mt-4 font-display text-display font-bold">
+      {en ? 'Your personal local-AI recipe' : 'Sua receita pessoal de IA local'}
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-white/75">
+      {en
+        ? 'Answer four questions about your use case, hardware and temperament — get the exact runtime, interface and models to install tonight.'
+        : 'Responda quatro perguntas sobre uso, hardware e temperamento — receba o runtime, a interface e os modelos exatos para instalar hoje.'}
+    </p>
+  </div>
+</section>
+
+<section class="py-14 lg:py-20">
+  <div class="shell">
+    <StackBuilderQuiz client:visible locale={locale} labels={quizLabels} />
+  </div>
+</section>
+
+<NewsletterCTA locale={locale} />

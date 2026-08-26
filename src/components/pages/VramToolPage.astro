@@ -1,0 +1,75 @@
+---
+import VramCalculator from '../islands/VramCalculator.tsx';
+import Disclosure from '../Disclosure.astro';
+import AdSlot from '../AdSlot.astro';
+import { t, calcVram, type Locale } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const en = locale === 'en';
+
+const tiersLite = [
+  { id: 'cpu', name: en ? 'Tier 0 · CPU / any Mac' : 'Tier 0 · CPU / qualquer Mac', costUSD: '$0', maxGB: 8 },
+  { id: 'budget-12', name: en ? 'Tier 1 · 12GB GPU' : 'Tier 1 · GPU 12GB', costUSD: '$250–400', maxGB: 12 },
+  { id: 'sweet-24', name: en ? 'Tier 2 · 24GB GPU' : 'Tier 2 · GPU 24GB', costUSD: '$700–1600', maxGB: 24 },
+  { id: 'mac-unified', name: en ? 'Tier 3 · Mac 48GB unified' : 'Tier 3 · Mac 48GB unificada', costUSD: '$1400–3500', maxGB: 48 },
+  { id: 'pro-multi', name: en ? 'Tier 4 · Multi-GPU 48GB+' : 'Tier 4 · Multi-GPU 48GB+', costUSD: '$3500+', maxGB: 96 },
+];
+---
+
+<section class="relative overflow-hidden py-16 text-white" style="background: oklch(0.14 0.02 258);">
+  <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 75% 10%, var(--hero-a), transparent 50%);" aria-hidden="true" />
+  <div class="shell max-w-3xl text-center">
+    <p class="eyebrow mx-auto" style="background: rgb(255 255 255 / 0.12); color: var(--accent);">VRAM</p>
+    <h1 class="mt-4 font-display text-display font-bold">
+      {en ? 'Will it fit? Ask the calculator.' : 'Vai caber? Pergunte à calculadora.'}
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-white/75">
+      {en
+        ? 'Weights + KV cache + runtime overhead, estimated before you spend a dollar. Based on the community heuristic (≈0.58GB per billion params at Q4_K_M).'
+        : 'Pesos + cache KV + overhead do runtime, estimados antes de gastar um dólar. Baseado na heurística da comunidade (≈0,58GB por bilhão de parâmetros em Q4_K_M).'}
+    </p>
+  </div>
+</section>
+
+<section class="py-12 lg:py-16">
+  <div class="shell">
+    <VramCalculator client:visible labels={calcVram[locale]} tiers={tiersLite} />
+
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      {
+        [
+          {
+            t: en ? 'Quantization is the first lever' : 'Quantização é a primeira alavanca',
+            b: en
+              ? 'Dropping FP16 → Q4_K_M cuts memory to ~29% with minor quality loss. Q8 is near-lossless at ~52%.'
+              : 'Descer de FP16 → Q4_K_M corta a memória para ~29% com perda mínima. Q8 é quase sem perdas a ~52%.',
+          },
+          {
+            t: en ? 'Context eats VRAM silently' : 'Contexto come VRAM em silêncio',
+            b: en
+              ? 'Long chats and big RAG prompts grow the KV cache. Double the context and watch the number climb.'
+              : 'Chats longos e prompts grandes de RAG crescem o cache KV. Dobre o contexto e veja o número subir.',
+          },
+          {
+            t: en ? 'Leave headroom' : 'Deixe folga',
+            b: en
+              ? 'Target ≤85% of your VRAM. OS, browser and monitor all borrow from the same card.'
+              : 'Mire em ≤85% da sua VRAM. Sistema, navegador e monitores pegam da mesma placa.',
+          },
+        ].map((c) => (
+          <div class="rounded-2xl bg-surface p-6 shadow-card ring-1 ring-line">
+            <h2 class="font-display font-bold text-ink">{c.t}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{c.b}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <Disclosure text={d.footer.disclosure} class="mt-8" />
+    <AdSlot locale={locale} slotId="vram-footer" />
+  </div>
+</section>

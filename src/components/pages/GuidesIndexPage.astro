@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '../ui/Icon.astro';
+import AdSlot from '../AdSlot.astro';
+import { t, type Locale } from '@/i18n/ui';
+import { fmtDate } from '@/lib/format';
+import { slugOf } from '@/lib/slug';
+
+interface Props {
+  locale: Locale;
+  entries: Awaited<ReturnType<typeof getCollection<'guides'>>>;
+}
+const { locale, entries } = Astro.props;
+const d = t(locale);
+const en = locale === 'en';
+const published = entries.filter((e) => !e.data.draft).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
+const base = en ? '/guides' : '/pt/guides';
+---
+
+<section class="relative overflow-hidden py-16 text-white" style="background: oklch(0.14 0.02 258);">
+  <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 15% 0%, var(--hero-a), transparent 50%);" aria-hidden="true" />
+  <div class="shell max-w-3xl text-center">
+    <p class="eyebrow mx-auto" style="background: rgb(255 255 255 / 0.12); color: var(--accent);">{d.nav.guides}</p>
+    <h1 class="mt-4 font-display text-display font-bold">
+      {en ? 'The Local AI academy' : 'A academia da IA local'}
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-white/75">
+      {en
+        ? 'Evergreen, hands-on guides. No fluff, no paywall — just the shortest path from zero to running.'
+        : 'Guias práticos e atemporais. Sem enrolação, sem paywall — só o caminho mais curto do zero ao rodando.'}
+    </p>
+  </div>
+</section>
+
+<section class="py-14 lg:py-20">
+  <div class="shell max-w-4xl">
+    {
+      !en && (
+        <div class="mb-8 rounded-2xl bg-accent-soft px-6 py-4 text-sm font-semibold text-accent-ink">
+          {d.misc.comingSoon} — os guias completos em português chegam em breve. Os títulos abaixo levam à versão em inglês.
+        </div>
+      )
+    }
+
+    <ul class="space-y-4">
+      {
+        published.map((entry, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <a
+              href={`${base}/${slugOf(entry.id)}`}
+              class="group flex flex-col gap-3 rounded-3xl bg-surface p-6 shadow-card ring-1 ring-line transition-all hover:-translate-y-0.5 hover:shadow-pop sm:flex-row sm:items-center sm:gap-6"
+            >
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent-soft font-display text-xl font-bold text-accent-ink">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-display text-title font-bold text-ink">{entry.data.title}</h2>
+                  {!en && <span class="rounded-full bg-sunken px-2 py-0.5 text-[0.65rem] font-bold uppercase text-muted">EN</span>}
+                </span>
+                <p class="mt-1 line-clamp-2 text-sm text-muted">{entry.data.description}</p>
+                <p class="mt-2 font-mono text-xs text-muted">
+                  {fmtDate(entry.data.pubDate, locale)} · {entry.data.minutes} {d.misc.minRead}
+                </p>
+              </span>
+              <Icon name="arrow-right" class="h-5 w-5 shrink-0 text-accent transition-transform group-hover:translate-x-1" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <AdSlot locale={locale} slotId="guides-footer" />
+  </div>
+</section>

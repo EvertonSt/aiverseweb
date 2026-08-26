@@ -1,0 +1,24 @@
+---
+import Base from '@/layouts/Base.astro';
+import Button from '@/components/ui/Button.astro';
+import { splitPath, t } from '@/i18n/ui';
+
+const { locale } = splitPath(Astro.url.pathname);
+const d = t(locale);
+---
+
+<Base
+  title={`404 · ${d.misc.page404Title} | AIVerseWeb`}
+  description={d.misc.page404Body}
+  path="/404"
+  locale={locale}
+>
+  <section class="flex min-h-[60svh] flex-col items-center justify-center gap-6 py-20 text-center">
+    <p class="font-mono text-7xl font-bold text-accent">404</p>
+    <h1 class="font-display text-headline font-bold text-ink">{d.misc.page404Title}</h1>
+    <p class="max-w-md text-muted">{d.misc.page404Body}</p>
+    <Button href={locale === 'pt' ? '/pt' : '/'} variant="primary" size="lg">
+      {d.cta.backHome}
+    </Button>
+  </section>
+</Base>

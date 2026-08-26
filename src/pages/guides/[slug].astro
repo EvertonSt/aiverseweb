@@ -1,0 +1,41 @@
+---
+import Base from '@/layouts/Base.astro';
+import GuideArticle from '@/components/pages/GuideArticle.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import { getCollection, render } from 'astro:content';
+import { articleJsonLd, breadcrumbJsonLd } from '@/lib/seo';
+import { slugOf } from '@/lib/slug';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('guides', (e) => e.data.locale === 'en' && !e.data.draft);
+  return entries.map((entry) => ({ params: { slug: slugOf(entry.id) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const path = `/guides/${slugOf(entry.id)}`;
+---
+
+<Base
+  title={`${entry.data.title} | AIVerseWeb Guides`}
+  description={entry.data.description}
+  path={path}
+>
+  <JsonLd
+    schema={[
+      articleJsonLd({
+        title: entry.data.title,
+        description: entry.data.description,
+        path,
+        date: entry.data.pubDate,
+        locale: 'en',
+      }),
+      breadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Guides', path: '/guides' },
+        { name: entry.data.title, path },
+      ]),
+    ]}
+  />
+  <GuideArticle locale="en" entry={entry} Content={Content} />
+</Base>

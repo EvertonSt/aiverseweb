@@ -1,0 +1,13 @@
+---
+title: 'Small reasoning models close the visible gap'
+description: 'Distilled reasoners in the 7–32B range keep eating tasks that used to demand frontier APIs.'
+pubDate: 2026-06-24
+category: research
+locale: 'en'
+---
+
+The research story of the year is compression of *reasoning*, not expansion of scale. Distillation pipelines that transfer chain-of-thought competence into 7–32B bodies keep improving, and the practical consequences land directly in consumer hardware.
+
+**The pattern:** each generation of distilled reasoners needs less VRAM for the same benchmark band — and the benchmarks that still hurt (long-horizon planning, novel math) are exactly the ones where humans stay in the loop anyway.
+
+**Local implication:** the "reasoning tier" of a household rig is now a 16–24GB decision, not a datacenter decision. Our [model directory](/models) tags the current picks.

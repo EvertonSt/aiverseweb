@@ -1,0 +1,12 @@
+---
+import Base from '@/layouts/Base.astro';
+import VramToolPage from '@/components/pages/VramToolPage.astro';
+---
+
+<Base
+  title="VRAM Calculator — will the model fit? | AIVerseWeb"
+  description="Estimate VRAM for any local LLM: parameters × quantization × context = weights + KV cache + overhead, matched to hardware tiers."
+  path="/tools/vram"
+>
+  <VramToolPage locale="en" />
+</Base>

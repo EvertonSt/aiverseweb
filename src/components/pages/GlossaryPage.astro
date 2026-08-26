@@ -1,0 +1,52 @@
+---
+import AdSlot from '../AdSlot.astro';
+import { GLOSSARY, ls } from '@/lib/data';
+import { t, type Locale } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const en = locale === 'en';
+
+const cats = [...new Set(GLOSSARY.map((g) => g.cat))];
+---
+
+<section class="relative overflow-hidden py-16 text-white" style="background: oklch(0.14 0.02 258);">
+  <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 10% 10%, var(--hero-a), transparent 50%);" aria-hidden="true" />
+  <div class="shell max-w-3xl text-center">
+    <p class="eyebrow mx-auto" style="background: rgb(255 255 255 / 0.12); color: var(--accent);">{d.nav.glossary}</p>
+    <h1 class="mt-4 font-display text-display font-bold">
+      {en ? 'Speak fluent local AI' : 'Fale a língua da IA local'}
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-white/75">
+      {en
+        ? 'Every term that matters, in plain language. Bookmark this — model cards make much more sense after it.'
+        : 'Cada termo que importa, em linguagem simples. Guarde nos favoritos — os model cards fazem muito mais sentido depois disso.'}
+    </p>
+  </div>
+</section>
+
+<section class="py-14 lg:py-20">
+  <div class="shell max-w-4xl">
+    {
+      cats.map((cat) => (
+        <div class="mb-12" data-reveal>
+          <h2 class="font-display text-sm font-bold uppercase tracking-[0.16em] text-accent-strong">
+            {cat === 'basics' ? (en ? 'Foundations' : 'Fundamentos') : cat}
+          </h2>
+          <dl class="mt-5 grid gap-4 md:grid-cols-2">
+            {GLOSSARY.filter((g) => g.cat === cat).map((item) => (
+              <div id={item.id} class="scroll-mt-24 rounded-2xl bg-surface p-5 shadow-card ring-1 ring-line">
+                <dt class="font-display font-bold text-ink">{item.term}</dt>
+                <dd class="mt-1.5 text-sm leading-relaxed text-muted">{ls(item.def, locale)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))
+    }
+    <AdSlot locale={locale} slotId="glossary-footer" />
+  </div>
+</section>

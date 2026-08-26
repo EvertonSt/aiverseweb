@@ -1,0 +1,85 @@
+---
+import Icon from '../ui/Icon.astro';
+import NewsletterCTA from '../sections/NewsletterCTA.astro';
+import { SITE, SOCIAL } from '@/lib/site';
+import { t, type Locale } from '@/i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const en = locale === 'en';
+---
+
+<section class="relative overflow-hidden py-16 text-white" style="background: oklch(0.14 0.02 258);">
+  <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 30% 0%, var(--hero-a), transparent 50%);" aria-hidden="true" />
+  <div class="shell max-w-3xl text-center">
+    <p class="eyebrow mx-auto" style="background: rgb(255 255 255 / 0.12); color: var(--accent);">{d.nav.about}</p>
+    <h1 class="mt-4 font-display text-display font-bold">
+      {en ? 'Independent by design' : 'Independente por design'}
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-white/75">
+      {en
+        ? `${SITE.name} exists for one reason: to prove that private, owned AI is practical today — and to make the economics impossible to ignore.`
+        : `${SITE.name} existe por um motivo: provar que IA privada e própria é prática hoje — e tornar a economia impossível de ignorar.`}
+    </p>
+  </div>
+</section>
+
+<section class="shell max-w-3xl py-14">
+  <div class="prose-aiv" data-reveal>
+    {
+      en ? (
+        <>
+          <h2>How the site is funded</h2>
+          <p>
+            Three ways, all transparent: <strong>affiliate links</strong> (marked, never affecting rankings or the
+            math), the <strong>Playbook</strong> digital product, and reader support via Ko-fi. No paid placements
+            disguised as recommendations, no sponsored "benchmarks".
+          </p>
+          <h2>Editorial standards</h2>
+          <p>
+            Every model entry lists real VRAM estimates at the community-standard quantization. Every cost claim is
+            reproducible with the on-site calculators. When we're wrong, we update the page and the date.
+          </p>
+          <h2>Contact</h2>
+          <p>
+            Corrections, tips and partnership inquiries: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · code and
+            issues on <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </p>
+        </>
+      ) : (
+        <>
+          <h2>Como o site se sustenta</h2>
+          <p>
+            De três formas, todas transparentes: <strong>links de afiliados</strong> (marcados, nunca afetando rankings
+            ou as contas), o produto digital <strong>Playbook</strong> e apoio de leitores via Ko-fi. Nada de publicidade
+            travestida em recomendação.
+          </p>
+          <h2>Padrões editoriais</h2>
+          <p>
+            Cada modelo lista estimativas reais de VRAM na quantização padrão da comunidade. Cada afirmação de custo é
+            reproduzível com as calculadoras do site. Quando erramos, atualizamos a página e a data.
+          </p>
+          <h2>Contato</h2>
+          <p>
+            Correções, dicas e parcerias: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · código e issues no{' '}
+            <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer">GitHub</a>.
+          </p>
+        </>
+      )
+    }
+  </div>
+
+  <div class="mt-10 flex items-center gap-3 rounded-2xl bg-sunken p-5 text-sm text-muted" data-reveal>
+    <Icon name="heart" class="h-5 w-5 shrink-0 text-accent" />
+    <p>
+      {en
+        ? 'Find the site useful? The best support is subscribing to The Signal and sharing the calculators.'
+        : 'O site foi útil? O melhor apoio é assinar The Signal e compartilhar as calculadoras.'}
+    </p>
+  </div>
+</section>
+
+<NewsletterCTA locale={locale} />
